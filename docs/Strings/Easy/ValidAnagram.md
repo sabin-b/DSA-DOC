@@ -45,7 +45,7 @@ console.log(isAnagramAp1("rat", "car")); // false
 ### Approach 2: Using a Map
 
 - Time Complexity: O(n)
-- Space Complexity: O(n)
+- Space Complexity: O(1) — at most 26 keys since the alphabet is fixed
 
 Count the frequency of every character in both strings using two maps, then compare the counts of each character.
 
@@ -73,4 +73,38 @@ function isAnagramAp2(s: string, t: string): boolean {
 
 console.log(isAnagramAp2("anagram", "nagaram")); // true
 console.log(isAnagramAp2("rat", "car")); // false
+```
+
+### Approach 3: Single Map with Decrement
+
+- Time Complexity: O(n)
+- Space Complexity: O(1) — at most 26 keys since the alphabet is fixed
+
+Count the frequency of every character in `s` using a single map, then iterate over `t` and decrement the count for each character. If a character is missing from the map or its count is already `0`, return `false` immediately. This avoids building a second map like Approach 2.
+
+```typescript
+function isAnagramAp3(s: string, t: string): boolean {
+  if (s.length !== t.length) return false;
+
+  const sMap = new Map<string, number>();
+
+  // count every character of s
+  for (let i = 0; i < s.length; i++) {
+    sMap.set(s[i], (sMap.get(s[i]) ?? 0) + 1);
+  }
+
+  // decrement counts using t; missing or zero count means not an anagram
+  for (let j = 0; j < s.length; j++) {
+    if (!sMap.has(t[j]) || sMap.get(t[j])! <= 0) {
+      return false;
+    }
+    sMap.set(t[j], sMap.get(t[j])! - 1);
+  }
+
+  return true;
+}
+
+console.log(isAnagramAp3("anagram", "nagaram")); // true
+console.log(isAnagramAp3("sajin", "sabin")); // false
+console.log(isAnagramAp3("aacc", "ccac")); // false
 ```
