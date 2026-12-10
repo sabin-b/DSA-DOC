@@ -50,22 +50,20 @@ function hasCycle(head: ListNode | null): boolean {
 - **Time Complexity:** O(n)
 - **Space Complexity:** O(1)
 
-Use two pointers. `slow` moves one step at a time, while `fast` moves two steps. If there is a cycle, they will eventually meet.
+Use two pointers, both starting at `head`. On each iteration `slow` moves one step while `fast` moves two steps. If a cycle exists, `fast` will eventually lap `slow` and they will be the same node. If `fast` reaches the end of the list (`fast` or `fast.next` becomes `null`), there is no cycle.
 
 ```typescript
 function hasCycle(head: ListNode | null): boolean {
     if (!head) return false;
-
     let slow = head;
-    let fast = head.next;
+    let fast = head;
 
-    while (slow !== fast) {
-        if (!fast || !fast.next) return false;
+    while (fast && fast.next) {
         slow = slow.next;
         fast = fast.next.next;
+        if (slow === fast) return true;
     }
-
-    return true;
+    return false;
 }
 ```
 
